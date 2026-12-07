@@ -60,29 +60,6 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="about-page-section about-page-team" id="team" aria-labelledby="about-team-title">
-        <div className="about-page-team-heading">
-          <div className="about-page-section-head">
-            <p className="eyebrow">The people behind the work</p>
-            <h2 id="about-team-title">Meet the team.</h2>
-          </div>
-          <p className="about-page-sample-note">{aboutPage.teamNote}</p>
-        </div>
-        <div className="about-page-team-grid">
-          {aboutPage.team.map((person) => (
-            <article className="about-page-person" key={person.name}>
-              <img src={person.image} width="720" height="900" alt={`Sample portrait for ${person.name}`} loading="lazy" decoding="async" />
-              <div className="about-page-person-copy">
-                <p className="eyebrow">Sample profile</p>
-                <h3>{person.name}</h3>
-                <p className="about-page-person-role">{person.role}</p>
-                <p>{person.description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className="about-page-section about-page-location" aria-labelledby="about-location-title">
         <div className="about-page-section-head">
           <p className="eyebrow">Where to find us</p>
@@ -94,11 +71,6 @@ export function AboutPage() {
             <h3>Get in touch</h3>
             <a href={`mailto:${contactLinks.email}`}>{contactLinks.email}</a>
             <a href={contactLinks.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp {contactLinks.whatsappNumber}</a>
-          </div>
-          <div className="about-page-location-item about-page-sample-address">
-            <h3>{aboutPage.sampleAddress.label}</h3>
-            <div className="about-page-address-lines">{aboutPage.sampleAddress.lines.map((line) => <span key={line}>{line}</span>)}</div>
-            <p>{aboutPage.sampleAddress.note}</p>
           </div>
         </div>
       </section>

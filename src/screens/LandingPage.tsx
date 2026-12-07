@@ -1,9 +1,7 @@
  'use client'
 import { useEffect, useState } from 'react'
-import { ReaderDialog } from '../components/ReaderDialog'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
-import type { FieldNote } from '../data/landing'
 import { AboutSection } from '../features/landing/AboutSection'
 import { ContactSection } from '../features/landing/ContactSection'
 import { FieldNotesSection } from '../features/landing/FieldNotesSection'
@@ -16,7 +14,6 @@ import { ScrollTrigger, startSmoothScroll } from '../lib/motion'
 
 export function LandingPage() {
   const [exploredService, setExploredService] = useState('web')
-  const [openNote, setOpenNote] = useState<FieldNote | null>(null)
 
   useEffect(() => {
     const stop = startSmoothScroll()
@@ -44,11 +41,10 @@ export function LandingPage() {
         <ServicesSection />
         <ProcessSection />
         <ServiceExplorer selectedId={exploredService} onSelect={setExploredService} />
-        <FieldNotesSection onOpenNote={setOpenNote} />
+        <FieldNotesSection />
         <ContactSection />
       </main>
       <SiteFooter />
-      <ReaderDialog note={openNote} onClose={() => setOpenNote(null)} />
     </div>
   )
 }

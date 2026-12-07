@@ -8,5 +8,6 @@ type EditorialImageProps = {
 }
 
 export function EditorialImage({ image, sizes, className, loading = 'lazy' }: EditorialImageProps) {
-  return <img {...image} sizes={sizes} className={className} loading={loading} decoding="async" />
+  const { mobileSrcSet: _mobileSrcSet, ...source } = image
+  return <img {...source} sizes={sizes} className={className} loading={loading} decoding="async" />
 }

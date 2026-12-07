@@ -15,6 +15,7 @@ export type Service = {
 
 export type FieldNote = {
   id: string
+  slug: string
   topic: string
   readTime: string
   title: string
@@ -24,6 +25,7 @@ export type FieldNote = {
 }
 
 export const navigationLinks = [
+  { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Process', href: '/process' },
@@ -66,7 +68,7 @@ export const services: Service[] = [
   {
     id: 'growth',
     href: '/services/digital-growth',
-    image: homeImages.social,
+    image: homeImages.growth,
     title: 'Digital Growth',
     tagline: 'A monthly plan for a stronger digital presence.',
     description: 'Choose a monthly package for social content and planning, with reels, SEO and Google Ads support in selected tiers.',
@@ -111,8 +113,9 @@ export const processSteps = [
 export const fieldNotes: FieldNote[] = [
   {
     id: 'community',
+    slug: 'social-media-community',
     topic: 'Social Media',
-    readTime: '4 min read',
+    readTime: '1 min read',
     title: 'Your audience is a community, not a number.',
     summary: 'Turn passive followers into people who recognise, trust and choose your brand.',
     body: 'Strong social media is not about posting every day just to stay visible. It is about giving the right people a reason to care. Start with a clear point of view, create repeatable content themes, respond like a human and use saves, shares, meaningful replies and enquiries to understand what is resonating. Build a community before chasing a bigger number.',
@@ -120,8 +123,9 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     id: 'search',
+    slug: 'seo-search-intent',
     topic: 'SEO',
-    readTime: '5 min read',
+    readTime: '1 min read',
     title: 'Search visibility starts before the click.',
     summary: 'A useful SEO foundation connects search intent, helpful pages and a clear user journey.',
     body: 'SEO works best when you understand what a person is trying to solve. Group keywords by intent, make each important page answer one clear need, improve page speed and internal links, and publish genuinely useful information. Rankings matter, but the real goal is to help the right visitor take the next step.',
@@ -129,8 +133,9 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     id: 'conversions',
+    slug: 'google-ads-conversions',
     topic: 'Google Ads',
-    readTime: '3 min read',
+    readTime: '1 min read',
     title: 'Clicks are easy. Conversions take a plan.',
     summary: 'Make every campaign decision connect to the outcome your business actually needs.',
     body: 'Before increasing ad spend, check the foundations: a specific audience, focused keywords, compelling creative, a relevant landing page and conversion tracking that works. Review search terms regularly and separate high-intent traffic from curiosity clicks. Optimise towards qualified enquiries or sales, not clicks alone.',
@@ -138,8 +143,9 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     id: 'stories',
+    slug: 'content-with-purpose',
     topic: 'Content',
-    readTime: '4 min read',
+    readTime: '1 min read',
     title: 'Good content gives every story a job.',
     summary: 'A consistent voice across reels, blogs, campaigns and everyday conversations.',
     body: 'Useful content should educate, build trust or help someone make a decision. Choose a few content pillars, adapt the message to each platform and keep the brand voice recognisable. A single strong idea can become a short video, carousel, blog article and email, without copying the same format everywhere.',
@@ -147,8 +153,9 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     id: 'measure',
+    slug: 'marketing-measurement',
     topic: 'Analysis',
-    readTime: '4 min read',
+    readTime: '1 min read',
     title: 'Measure what moves the business.',
     summary: 'Turn campaign reports into clear decisions, sharper experiments and better next steps.',
     body: 'A useful report connects activity to outcomes. Look beyond reach and impressions: examine qualified leads, conversion rate, cost per acquisition, return on ad spend and the journey between them. Compare performance over time, note what changed and choose one practical experiment for the next cycle. Data is valuable when it changes a decision.',

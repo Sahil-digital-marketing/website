@@ -7,7 +7,6 @@ import { MobileNavigation } from './MobileNavigation'
 import { Navbar } from './Navbar'
 import { ThemeToggle } from './ThemeToggle'
 import { EnquiryLink } from './EnquiryLink'
-import { MotionControl } from './MotionControl'
 import { CursorHalo } from './CursorHalo'
 
 export function SiteHeader() {
@@ -42,7 +41,6 @@ export function SiteHeader() {
         <Brand />
         <Navbar />
         <div className="header-actions">
-          <MotionControl />
           <ThemeToggle />
           <EnquiryLink ref={ctaRef} className="button button-primary button-small">Start a Project <ArrowIcon /></EnquiryLink>
           <MobileNavigation />

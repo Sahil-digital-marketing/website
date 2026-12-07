@@ -4,28 +4,34 @@ export type HomeImage = {
   width: number
   height: number
   alt: string
+  mobileSrcSet?: string
 }
 
-function photo(name: string, alt: string, directory = 'home'): HomeImage {
+function photo(name: string, alt: string, directory = 'home', height = 1024): HomeImage {
   const base = `/images/${directory}/${name}`
   return {
     src: `${base}-960.webp`,
     srcSet: `${base}-480.webp 480w, ${base}-960.webp 960w, ${base}-1536.webp 1536w`,
     width: 1536,
-    height: 1024,
+    height,
     alt,
   }
 }
 
 // Illustrative editorial scenes, not client work or photographs of SAHIL staff.
 export const homeImages = {
-  hero: photo('studio-hero', 'A creative team reviewing visual concepts together in a blue-lit studio'),
-  social: photo('social-content-planning', 'A smartphone on a handheld gimbal filming a pedestrian beside a textured blue wall'),
-  seo: photo('seo-search-research', 'Annotated search research pages and a pencilled topic map beside a laptop'),
-  ads: photo('ads-creative-review', 'A cobalt advertising poster on a weathered city wall with a passerby at the edge'),
-  content: photo('content-editorial-workspace', 'A hand drafting and revising lines in a worn writing notebook'),
-  analytics: photo('analytics-campaign-review', 'A person reviewing projected blue charts beside a whiteboard in a dim workroom'),
-  web: photo('website-responsive-design', 'Developer typing on a keyboard below a monitor showing syntax-colored code'),
+  hero: {
+    ...photo('studio-hero-v2', 'Two people reviewing a website on a laptop and phone', 'home', 864),
+    mobileSrcSet: '/images/home/studio-hero-mobile-v2-480.webp 480w, /images/home/studio-hero-mobile-v2-960.webp 960w',
+  },
+  social: photo('social-community-v2', 'Two small-business creators reviewing audience responses on a phone'),
+  seo: photo('seo-intent-map-v2', 'Search page and keyword groups mapped beside a laptop'),
+  ads: photo('ads-conversion-review-v2', 'Marketer reviewing a campaign flow and landing page on laptop and phone'),
+  content: photo('content-planning-v2', 'Editorial planner arranging a story across several content formats'),
+  analytics: photo('analytics-review-v2', 'Marketer comparing campaign trends with a printed report'),
+  web: photo('website-responsive-design-v2', 'The same example website shown on desktop and mobile screens', 'home', 1152),
+  growth: photo('growth-campaign-planning-v2', 'Marketer arranging a content calendar, reel ideas and a progress report', 'home', 1152),
+  contact: photo('contact-brief-v2', 'An open project brief, notebook and phone on a daylight desk', 'home', 1152),
   discovery: photo('project-discovery-session', 'Workshop participants arranging sticky notes on a whiteboard'),
 }
 

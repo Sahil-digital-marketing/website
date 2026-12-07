@@ -2,7 +2,6 @@
 import { ArrowIcon } from '../components/ArrowIcon'
 import { EditorialImage } from '../components/EditorialImage'
 import { ServicePageLayout } from '../components/ServicePageLayout'
-import { WebsitePreview } from '../components/WebsitePreview'
 import { growthPlanNote } from '../data/growthPackages'
 import { pageImages } from '../data/homeImages'
 import { pricingNote } from '../data/websitePackages'
@@ -19,7 +18,7 @@ export function ServicesPage() {
       <section className="service-catalogue" id="our-services" aria-labelledby="catalogue-title">
         <div className="service-section-heading"><p className="eyebrow">Two connected services</p><h2 id="catalogue-title">Choose where to begin.</h2></div>
         <article className="website-feature" id="web">
-          <div><p className="eyebrow">01 / Website development</p><h3>A better home for your business.</h3><p>Landing pages, business websites and online stores. Choose a starting package, then shape the features around what you need.</p><p className="feature-price">Starting at <strong>₹5,000</strong></p><p className="pricing-note">{pricingNote}</p><a className="button button-primary" href="/services/website-development">View website packages <ArrowIcon /></a></div>
+          <div><p className="eyebrow">01 / Website development</p><h3>A better home for your business.</h3><p>Landing pages, business websites and online stores. Choose a starting package, then shape the features around what you need.</p><p>Need something more tailored? Explore <a className="text-link" href="/services/website-development#custom-development">custom software and apps <ArrowIcon /></a>.</p><p className="feature-price">Starting at <strong>₹5,000</strong></p><p className="pricing-note">{pricingNote}</p><a className="button button-primary" href="/services/website-development">View website packages <ArrowIcon /></a></div>
           <EditorialImage className="services-feature-photo" image={pageImages.servicesWeb} sizes="(max-width: 900px) 94vw, 42vw" />
         </article>
         <article className="website-feature growth-feature" id="growth">

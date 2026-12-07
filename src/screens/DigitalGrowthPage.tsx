@@ -44,13 +44,14 @@ export function DigitalGrowthPage() {
                 <h3>{plan.name}</h3>
                 <p>{plan.description}</p>
               </div>
-              <ul className="service-inclusions" aria-label={`${plan.name} plan includes`}>
-                {plan.includes.map((item) => <li key={item}>{item}</li>)}
+              <ul className="service-inclusions growth-highlights" aria-label={`Key features of ${plan.name} plan`}>
+                {plan.includes.slice(0, 4).map((item) => <li key={item}>{item}</li>)}
               </ul>
               <div className="growth-plan-foot">
                 <p>Price confirmed in your quote.</p>
-                <a className="button button-primary" href={growthQuoteHref(plan.name)} target="_blank" rel="noopener noreferrer" aria-label={`Get a quote for the ${plan.name} Digital Growth plan`}>Get a quote <ArrowIcon /></a>
+                <a className="button button-primary" href={growthQuoteHref(plan.name)} target="_blank" rel="noopener noreferrer" aria-label={`Get a quote on WhatsApp for the ${plan.name} Digital Growth plan`}>Get a quote on WhatsApp <ArrowIcon /></a>
               </div>
+              <details className="package-details"><summary>Full inclusions</summary><ul className="service-inclusions" aria-label={`${plan.name} plan includes`}>{plan.includes.map(item => <li key={item}>{item}</li>)}</ul></details>
             </article>
           ))}
         </div>

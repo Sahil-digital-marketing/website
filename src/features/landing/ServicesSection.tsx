@@ -1,30 +1,25 @@
-import { useRef } from 'react'
 import { ArrowIcon } from '../../components/ArrowIcon'
 import { EnquiryLink } from '../../components/EnquiryLink'
 import { EditorialImage } from '../../components/EditorialImage'
 import { services } from '../../data/landing'
-import { useReveal } from '../../lib/useReveal'
 
 export function ServicesSection() {
-  const sectionRef = useRef<HTMLElement>(null)
-  useReveal(sectionRef)
-
   return (
-    <section className="services" id="services" aria-labelledby="services-title" ref={sectionRef}>
-      <div className="services-cell" data-reveal-group>
+    <section className="services" id="services" aria-labelledby="services-title">
+      <div className="services-cell">
         <p className="section-kicker">02 / WHAT WE DO · OUR EXPERTISE</p>
-        <h2 id="services-title" data-reveal>
+        <h2 id="services-title">
           <span>Make your brand</span>
           <span className="services-zag">impossible to ignore.</span>
         </h2>
-        <div className="services-cell-foot" data-reveal>
+        <div className="services-cell-foot">
           <p>Two connected services. One clear way forward: build your digital home, then keep your brand visible.</p>
           <EnquiryLink className="button button-primary">Start a Project <ArrowIcon /></EnquiryLink>
         </div>
       </div>
-      <ul className="services-rows" data-reveal-group>
+      <ul className="services-rows">
         {services.map((service, index) => (
-          <li className={`service-row service-row--${service.id}`} key={service.id} data-reveal
+          <li className={`service-row service-row--${service.id}`} key={service.id}
             onPointerMove={event => {
               if (event.pointerType !== 'mouse') return
               const bounds = event.currentTarget.getBoundingClientRect()

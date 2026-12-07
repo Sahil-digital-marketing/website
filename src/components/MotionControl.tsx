@@ -23,7 +23,9 @@ export function MotionControl() {
   }
 
   return <button className="motion-control" type="button" aria-pressed={paused} onClick={toggle} aria-label={paused ? 'Play decorative motion' : 'Pause decorative motion'} title={paused ? 'Play motion' : 'Pause motion'}>
-    {paused ? <span aria-hidden="true">▶</span> : <span aria-hidden="true">Ⅱ</span>}
+    {paused
+      ? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7z" /></svg>
+      : <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>}
     <span className="motion-control-label">{paused ? 'Play motion' : 'Pause motion'}</span>
   </button>
 }

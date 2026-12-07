@@ -39,17 +39,21 @@ export async function runServiceChecks({ send, evaluate, click, waitFor, screens
           const prices = await evaluate('[...document.querySelectorAll(".package-price strong")].map(el=>el.textContent)')
           assert.deepEqual(prices, ['₹5,000','₹7,500','₹10,000','₹15,000','₹18,000','₹21,000','₹15,000','₹18,000','₹21,000'])
           assert.equal(await evaluate('document.querySelectorAll(".package-badge").length'), 3)
+          assert.equal(await evaluate('document.querySelectorAll(".package-card .package-details").length'), 9)
+          assert.ok(await evaluate('[...document.querySelectorAll(".package-card")].every(card => card.querySelector(".button").compareDocumentPosition(card.querySelector(".package-details")) & Node.DOCUMENT_POSITION_FOLLOWING)'), 'Quote actions precede full inclusions')
           for (const id of ['landing', 'business', 'ecommerce']) await sectionScreenshot('#' + id, `${theme}-${width}-${id}`)
           assert.ok(await evaluate('[...document.querySelectorAll(".pricing-note")].every(el=>parseFloat(getComputedStyle(el).fontSize)>=14 && getComputedStyle(el).visibility==="visible")'), 'Readable price qualification')
           await click('.website-type[href="#business"]')
           await waitFor(() => evaluate('location.hash === "#business"'), 'category jump')
         } else if (route === routes[2]) {
           assert.deepEqual(await evaluate('[...document.querySelectorAll(".growth-plan h3")].map(el=>el.textContent)'), ['Basic','Popular','Premium'])
-          assert.deepEqual(await evaluate('[...document.querySelectorAll(".growth-plan .service-inclusions li")].map(el=>el.closest("article").id).reduce((counts,id)=>(counts[id]=(counts[id]||0)+1,counts),{})'), {basic:7,popular:8,premium:9})
+          assert.deepEqual(await evaluate('[...document.querySelectorAll(".growth-plan .package-details .service-inclusions li")].map(el=>el.closest("article").id).reduce((counts,id)=>(counts[id]=(counts[id]||0)+1,counts),{})'), {basic:7,popular:8,premium:9})
           assert.equal(await evaluate('document.querySelectorAll(".growth-plan .package-price").length'), 0, 'Growth fees are not invented')
+          assert.ok(await evaluate('[...document.querySelectorAll(".growth-plan-foot .button")].every(link => link.textContent.includes("WhatsApp"))'), 'WhatsApp destination is explicit')
           await sectionScreenshot('.growth-plans', `${theme}-${width}-growth-plans`)
         } else {
           assert.equal(await evaluate('document.querySelectorAll(".about-hero-photo, .about-story-photo").length'), 2)
+          assert.equal(await evaluate('document.querySelectorAll(".about-page-person, .about-page-sample-address").length'), 0, 'Sample identities and address are absent')
           await sectionScreenshot('.about-page-story', `${theme}-${width}-about-story`)
         }
         if (route === routes[1]) await sectionScreenshot('.custom-development', `${theme}-${width}-website-custom`)

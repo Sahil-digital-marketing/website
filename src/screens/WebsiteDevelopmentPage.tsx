@@ -31,16 +31,21 @@ export function WebsiteDevelopmentPage() {
         ))}<a className="website-type" href="#custom-development"><span className="eyebrow">04</span><h3>Custom software & apps</h3><p>From billing software to business portals and applications, build around your specific requirements.</p><span className="type-price">Request a quote <ArrowIcon direction="down" /></span></a></div>
       </section>
       <div id="packages" className="package-sections">
+        <nav className="package-jump" aria-label="Website package categories">
+          {websiteCategories.map(category => <a href={`#${category.id}`} key={category.id}>{category.title}</a>)}
+          <a href="#custom-development">Custom software &amp; apps</a>
+        </nav>
         {websiteCategories.map((category, index) => (
           <section className="package-section" id={category.id} key={category.id} aria-labelledby={`${category.id}-title`}>
-            <div className="package-intro"><div><p className="eyebrow">0{index + 1} / Website packages</p><h2 id={`${category.id}-title`}>{category.title}</h2><p>{category.description}</p></div><WebsitePreview kind={category.id as 'landing' | 'business' | 'ecommerce'} /></div>
+            <div className="package-intro"><div><p className="eyebrow">0{index + 1} / Website packages</p><h2 id={`${category.id}-title`}>{category.title}</h2><p>{category.description}</p></div><figure className="package-example"><WebsitePreview kind={category.id as 'landing' | 'business' | 'ecommerce'} /><figcaption>Example layout, not client work</figcaption></figure></div>
             <div className="package-grid">{category.packages.map(item => (
               <article className={`package-card${item.tier === 'Standard' ? ' package-card--featured' : ''}`} key={item.id} data-package={item.id}>
                 <div className="package-tier"><h3>{item.tier}</h3>{item.tier === 'Standard' && <span className="package-badge">Balanced choice</span>}</div>
                 <p className="package-price"><span>Starting at</span><strong>{formatPrice(item.price)}</strong><small>Price varies with project complexity.</small></p>
                 <p className="package-audience">For {item.audience.toLowerCase()}.</p>
-                <ul className="service-inclusions">{item.includes.map(feature => <li key={feature}>{feature}</li>)}</ul>
+                <ul className="service-inclusions package-highlights" aria-label={`Key features of ${category.title} ${item.tier}`}>{item.includes.slice(0, 3).map(feature => <li key={feature}>{feature}</li>)}</ul>
                 <EnquiryLink className="button button-primary" service="web" packageId={item.id} aria-label={`Enquire about ${category.title} ${item.tier}`}>Enquire about this package <ArrowIcon /></EnquiryLink>
+                <details className="package-details"><summary>Full inclusions</summary><ul className="service-inclusions">{item.includes.map(feature => <li key={feature}>{feature}</li>)}</ul></details>
               </article>
             ))}</div>
             <p className="pricing-note package-qualification">{pricingNote}</p>

@@ -1,11 +1,9 @@
 import { useLayoutEffect, useRef } from 'react'
 import { ArrowIcon } from '../../components/ArrowIcon'
 import { EnquiryLink } from '../../components/EnquiryLink'
-import { HeroArt } from '../../components/HeroArt'
 import { easeOut, gsap, prefersReducedMotion, SplitText } from '../../lib/motion'
 import { IntroSequence } from '../../components/IntroSequence'
-import { SectionPhoto } from '../../components/SectionPhoto'
-import { homeImages } from '../../data/homeImages'
+import { ParticleEagle } from '../../components/ParticleEagle'
 
 export function HeroSection() {
   const copyRef = useRef<HTMLDivElement>(null)
@@ -29,15 +27,11 @@ export function HeroSection() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <IntroSequence />
-      <SectionPhoto image={homeImages.hero} eager />
-      <div className="hero-grid-glow" aria-hidden="true" />
-      <div className="hero-halo hero-halo--one" aria-hidden="true" />
-      <div className="hero-halo hero-halo--two" aria-hidden="true" />
-      <HeroArt />
+      <ParticleEagle />
       <div className="hero-copy" ref={copyRef}>
         <p className="hero-kicker"><span /> INDEPENDENT DIGITAL GROWTH STUDIO</p>
         <h1 id="hero-title">The signature of success.</h1>
-        <p className="hero-summary">We turn bold ideas into magnetic digital experiences — combining strategy, creativity and technology to move your business forward.</p>
+        <p className="hero-summary">We build websites and practical marketing plans that help businesses across India get seen, earn trust and bring in enquiries.</p>
         <div className="hero-actions">
           <EnquiryLink className="button button-primary">Start a Project <ArrowIcon /></EnquiryLink>
           <a className="text-link" href="#explore">See what we do <ArrowIcon direction="down" /></a>

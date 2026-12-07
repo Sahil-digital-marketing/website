@@ -20,7 +20,7 @@ export function ContactSection() {
         <p className="section-kicker">YOUR NEXT BIG MOVE STARTS HERE</p>
         <h2 id="contact-title" data-reveal>Have a vision?<br /><em>Let's make it</em><br />visible.</h2>
         <p className="contact-aside" data-reveal>Tell us what you are building. Not sure where to start? That is what the first conversation is for.</p>
-        <EditorialImage className="contact-photo" image={homeImages.discovery} sizes="(max-width: 900px) 44vw, 24vw" />
+        <EditorialImage className="contact-photo" image={homeImages.contact} sizes="(max-width: 900px) 44vw, 24vw" />
         <div className="contact-links" data-reveal>
           <p className="contact-question">Rather talk first?</p>
           <a href={`mailto:${contactLinks.email}`}>{contactLinks.email}</a>

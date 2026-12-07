@@ -13,6 +13,7 @@ export async function runProcessChecks({ send, evaluate, click, waitFor, screens
       if (results.length) await evaluate('localStorage.clear()')
       await send('Page.navigate', { url: `${url}/process/` })
       await waitFor(() => evaluate('Boolean(document.querySelector("#process-page-title"))'), 'process page renders')
+      await waitFor(() => evaluate('document.querySelectorAll(".process-page-step").length === 4'), 'all process steps render')
       await evaluate('document.fonts.ready.then(() => true)')
 
       const metrics = await evaluate(`({

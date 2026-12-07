@@ -1,11 +1,13 @@
-export const pageMetadata: Record<string, { title: string, description: string }> = {
+import { createPageMetadata } from '../lib/seo'
+
+const pageCopy: Record<string, { title: string, description: string }> = {
   '/': {
-    title: 'SAHIL Digital Marketing — The signature of success.',
-    description: 'We turn bold ideas into magnetic digital experiences — combining strategy, creativity and technology to move your business forward.',
+    title: 'Websites and Digital Marketing | SAHIL Digital Marketing',
+    description: 'We build websites and practical marketing plans that help businesses across India get seen, earn trust and bring in enquiries.',
   },
   '/about': {
     title: 'About Us | SAHIL Digital Marketing',
-    description: 'Get to know SAHIL Digital Marketing, our approach, vision and mission. Explore our sample team profiles and find out how to start a project.',
+    description: 'Get to know SAHIL Digital Marketing, our approach, vision and mission, and how to start a project.',
   },
   '/process': {
     title: 'Our Process | SAHIL Digital Marketing',
@@ -24,3 +26,7 @@ export const pageMetadata: Record<string, { title: string, description: string }
     description: 'Compare Basic, Popular and Premium monthly Digital Growth plans for social content, reels, strategy, reporting and selected SEO and Google Ads support.',
   },
 }
+
+export const pageMetadata = Object.fromEntries(
+  Object.entries(pageCopy).map(([path, content]) => [path, createPageMetadata(path, content)]),
+)

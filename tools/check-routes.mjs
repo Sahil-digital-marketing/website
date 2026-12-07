@@ -40,7 +40,7 @@ async function evaluate(expression) {
   return result.result.value
 }
 
-const routes = ['/', '/about', '/services', '/services/website-development', '/services/digital-growth', '/process', '/privacy', '/admin']
+const routes = ['/', '/about', '/services', '/services/website-development', '/services/digital-growth', '/process', '/privacy', '/admin', '/field-notes/social-media-community', '/field-notes/seo-search-intent', '/field-notes/google-ads-conversions', '/field-notes/content-with-purpose', '/field-notes/marketing-measurement']
 try {
   const portFile = await waitFor(() => fs.readFile(path.join(profile, 'DevToolsActivePort'), 'utf8'), 'Chrome startup')
   const port = Number(portFile.split('\n')[0])
@@ -66,14 +66,14 @@ try {
       for (const route of routes) {
         if (await evaluate('location.origin !== "null"')) await evaluate('localStorage.removeItem("sahil-theme")')
         await send('Page.navigate', { url: base + route })
-        await waitFor(() => evaluate('document.readyState !== "loading" && Boolean(document.querySelector("h1"))'), `${route} at ${width}`)
+        await waitFor(() => evaluate('document.readyState !== "loading" && Boolean(document.querySelector("h1")) && Boolean(document.querySelector("meta[name=description]")?.content)'), `${route} at ${width}`)
         await delay(200)
         const state = await evaluate(`({ width: innerWidth, overflow: document.documentElement.scrollWidth - innerWidth, title: document.title, description: document.querySelector('meta[name="description"]')?.content, theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light', h1: document.querySelectorAll('h1').length })`)
         assert.equal(state.width, width, `${route} viewport`)
         assert.ok(state.overflow <= 0, `${route} overflow ${state.overflow}px at ${width} ${theme}`)
         assert.equal(state.theme, theme, `${route} theme`)
         assert.equal(state.h1, 1, `${route} heading`)
-        assert.ok(state.title && state.description, `${route} metadata`)
+        assert.ok(state.title && state.description, `${route} metadata: ${JSON.stringify(state)}`)
         if ((route === '/admin' || route === '/privacy') && (width === 375 || width === 1440)) {
           const shot = await send('Page.captureScreenshot', { format: 'png' })
           await fs.writeFile(path.join(output, `${route.slice(1)}-${theme}-${width}.png`), Buffer.from(shot.data, 'base64'))

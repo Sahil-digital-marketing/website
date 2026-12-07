@@ -4,7 +4,7 @@ import { ArrowIcon } from './ArrowIcon'
 import { findWebsitePackage, formatPrice, pricingNote, websiteCategories } from '../data/websitePackages'
 import { customDevelopment } from '../data/customDevelopment'
 import type { EnquirySelection } from './EnquiryContext'
-import { Turnstile } from './Turnstile'
+import { Turnstile, type TurnstileStatus } from './Turnstile'
 
 type EnquiryFormProps = {
   selection: EnquirySelection
@@ -14,9 +14,10 @@ type EnquiryFormProps = {
 export function EnquiryForm({ selection, onSelectionChange }: EnquiryFormProps) {
   const formId = useId()
   const [formStatus, setFormStatus] = useState('')
+  const [formError, setFormError] = useState(false)
   const [pending, setPending] = useState(false)
   const [sent, setSent] = useState(false)
-  const [formAvailable, setFormAvailable] = useState(false)
+  const [securityStatus, setSecurityStatus] = useState<TurnstileStatus>('loading')
   const [resetKey, setResetKey] = useState(0)
   const token = useRef('')
   const submissionKey = useRef('')
@@ -31,9 +32,10 @@ export function EnquiryForm({ selection, onSelectionChange }: EnquiryFormProps) 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (submitting.current || sent) return
-    if (!token.current) { setFormStatus('Please complete the security check.'); return }
+    if (!token.current) { setFormError(true); setFormStatus('Please complete the security check.'); return }
     submitting.current = true
     setPending(true)
+    setFormError(false)
     setFormStatus('Saving your enquiry…')
     const fields = new FormData(event.currentTarget)
     if (!submissionKey.current) submissionKey.current = crypto.randomUUID()
@@ -52,6 +54,7 @@ export function EnquiryForm({ selection, onSelectionChange }: EnquiryFormProps) 
       setSent(true)
       setFormStatus(`Thank you. Your enquiry was saved. Reference: ${result.reference}`)
     } catch (error) {
+      setFormError(true)
       setFormStatus(`${error instanceof Error ? error.message : 'Could not save your enquiry.'} Please try again.`)
       token.current = ''
       setResetKey(value => value + 1)
@@ -62,7 +65,7 @@ export function EnquiryForm({ selection, onSelectionChange }: EnquiryFormProps) 
   }
 
   return (
-    <form className="enquiry-form" onSubmit={handleSubmit} onChange={() => { if (!sent) setFormStatus('') }} aria-describedby={`${formId}-preview-note`}>
+    <form className="enquiry-form" onSubmit={handleSubmit} onChange={() => { if (!sent) { setFormStatus(''); setFormError(false) } }} aria-describedby={`${formId}-preview-note`}>
       <div className="enquiry-form-heading"><h3>Let’s discuss your project.</h3><p>Choose a service, share your requirements and tell us the budget you have in mind.</p></div>
       <label htmlFor={`${formId}-service`}>
         What can we help with?
@@ -117,12 +120,12 @@ export function EnquiryForm({ selection, onSelectionChange }: EnquiryFormProps) 
         <p className="form-note" id={`${formId}-preview-note`}>
           We use your details to review your request, contact you and send a confirmation email. Read our <a href="/privacy">privacy notice</a>.
         </p>
-        <Turnstile onToken={onToken} onAvailability={setFormAvailable} resetKey={resetKey} />
-        <button className="button button-primary" type="submit" disabled={pending || sent || !formAvailable}>
+        <Turnstile onToken={onToken} onStatus={setSecurityStatus} resetKey={resetKey} />
+        <button className="button button-primary" type="submit" disabled={pending || sent || securityStatus !== 'ready'}>
           {pending ? 'Saving…' : sent ? 'Enquiry received' : 'Send enquiry'} <ArrowIcon />
         </button>
       </div>
-      <p className="form-status" role="status">{formStatus}</p>
+      <p className="form-status" role={formError ? 'alert' : 'status'}>{formStatus}</p>
     </form>
   )
 }
