@@ -33,7 +33,7 @@ export const navigationLinks = [
 ]
 
 export const contactLinks = {
-  email: 'Info@sahildigitalmarketing.com',
+  email: 'info@sahildigitalmarketing.com',
   whatsappNumber: '+91 76769 74316',
   whatsappHref: 'https://wa.me/917676974316',
   instagramHref: 'https://www.instagram.com/sahil__digitalmarketing',

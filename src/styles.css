@@ -123,9 +123,11 @@ h1, h2, h3 { font-family: var(--font-sora); font-weight: 600; letter-spacing: -0
 .header-inner { display: flex; align-items: center; gap: 32px; height: 100%; padding: 0 var(--margin); }
 .brand { display: inline-flex; align-items: center; min-height: 44px; }
 .brand-logo { width: 79px; height: 44px; }
-.brand-logo--colour { display: block; }
+.brand-logo--light { display: block; }
+.brand-logo--dark, html.dark .brand-logo--light { display: none; }
+html.dark .brand-logo--dark { display: block; }
 .site-header .brand { border-radius: 10px; }
-html:not(.dark) .site-header .brand { padding: 2px 6px; background: #030719; }
+html:not(.dark) .site-header .brand { padding: 2px 6px; background: #fff; }
 .main-nav { display: flex; gap: 28px; margin-left: auto; font-size: 0.9375rem; font-weight: 500; }
 .main-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); transition: color 200ms var(--ease-out); }
 .main-nav a:hover { color: var(--ink); }
@@ -297,7 +299,6 @@ html:not(.dark) .site-header .brand { padding: 2px 6px; background: #030719; }
 .footer-brand-row { display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); }
 .footer-brand { display: inline-flex; align-items: center; min-height: 44px; border-radius: 8px; }
 .footer-brand img { display: block; width: 150px; height: auto; }
-.footer-name { margin: 0; color: var(--footer-ink); font: 700 clamp(4rem, 6vw, 6.5rem)/.9 var(--font-sora); letter-spacing: -.07em; }
 .footer-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 1.6vw, 24px); row-gap: 32px; margin-top: 32px; }
 .footer-places { grid-column: 1 / span 6; display: flex; align-content: start; align-items: start; flex-wrap: wrap; gap: 10px; }
 .footer-places a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 12px; border: 1px solid #244165; border-radius: 999px; color: var(--footer-accent); font: 600 .875rem/1.2 var(--font-sans); transition: background 200ms var(--ease-out), border-color 200ms var(--ease-out); }
@@ -360,7 +361,6 @@ html:not(.dark) .site-header .brand { padding: 2px 6px; background: #030719; }
 @media (max-width: 600px) {
   .footer-brand-row { gap: 12px; }
   .footer-brand img { width: 126px; }
-  .footer-name { font-size: clamp(2.75rem, 12vw, 3.5rem); }
   .services-rows { grid-template-columns: 1fr; }
   .contact-intro { grid-template-columns: 1fr; }
   .explorer-head h2 span { display: block; }

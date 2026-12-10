@@ -2,8 +2,8 @@ import { sendSmtp } from './smtp'
 import type { Bindings, MailMessage } from './bindings'
 import type { Enquiry } from './enquiries'
 import { services } from '../src/data/landing'
+import { adminEmail } from './admin-email'
 
-const adminEmail = 'akashshenvi93@gmail.com'
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!)
 
 function details(enquiry: Enquiry) {
@@ -34,7 +34,7 @@ function template(message: MailMessage, enquiry?: Enquiry) {
   }
   const fields = details(enquiry)
   return {
-    to: adminEmail, subject: `New ${service} enquiry | ${enquiry.name}`,
+    to: adminEmail, replyTo: enquiry.email, subject: `New ${service} enquiry | ${enquiry.name}`,
     text: `A new enquiry was received.\n\n${fields.map(([label, content]) => `${label}: ${content}`).join('\n')}`,
     html: `<div style="font:16px/1.5 Arial,sans-serif;max-width:640px;margin:auto;color:#071B45"><p style="font-weight:bold;color:#0E4EB2">SAHIL DIGITAL MARKETING</p><h1 style="font-size:28px">New enquiry</h1><table style="border-collapse:collapse;width:100%">${fields.map(([label, content]) => `<tr><th style="text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #C7D6F4">${escapeHtml(label)}</th><td style="padding:9px;border-bottom:1px solid #C7D6F4;white-space:pre-wrap">${escapeHtml(content)}</td></tr>`).join('')}</table></div>`,
   }

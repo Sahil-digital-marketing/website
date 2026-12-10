@@ -1,5 +1,27 @@
 # SAHIL Workers launch
 
+## Automatic site deployment
+
+The [GitHub Actions workflow](.github/workflows/deploy.yml) checks pull requests
+and deploys the site Worker when a commit reaches `main`. It runs the type check,
+vinext compatibility check, a Cloudflare build, and a deployment dry run before
+uploading the same build. The mail queue consumer remains a separate deployment;
+run `npm run deploy:mail` when `server/mail-worker.ts` or its dependencies change.
+
+Add these repository secrets in GitHub **Settings → Secrets and variables → Actions**:
+
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token scoped to the account with
+  permission to deploy Workers. Create it with the **Edit Cloudflare Workers**
+  template and restrict it to this account.
+- `CLOUDFLARE_ACCOUNT_ID`: `249153fea359f8d0c242fba5b51a4459`, the account
+  ID that owns the existing site and mail Workers.
+
+The Turnstile site key is public and is set in the workflow. The deployed
+`TURNSTILE_SECRET`, `ADMIN_JWT_SECRET`, and mail Worker SMTP secrets stay in
+Cloudflare; do not add them to GitHub. The first workflow run requires the two
+GitHub secrets. Once the workflow file is merged into `main`, check its Actions
+run and the deployed `workers.dev` site before relying on automatic deployment.
+
 The site is deployed at
 `https://sahil-digital-marketing.sahil-digital-marketing.workers.dev`.
 The D1 database, Queues, Turnstile widget, site secrets, and mail Worker are
@@ -39,10 +61,11 @@ paste the SMTP password into chat.
 
 ## 2. Mail Worker
 
-The `sahil-mail` Worker uses Gmail SMTP at `smtp.gmail.com:587` with sender
-`ashenvi53@gmail.com`. Its `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_FROM`,
-and `SMTP_PASSWORD` values are stored as Cloudflare secrets. Gmail app
-passwords require two-step verification. If rotating the password, use the
+The `sahil-mail` Worker uses Hostinger SMTP at `smtp.hostinger.com:465` with sender
+`info@sahildigitalmarketing.com`. Its `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
+`SMTP_FROM`, and `SMTP_PASSWORD` values are stored as Cloudflare secrets.
+The same mailbox receives enquiry notifications and admin sign-in codes, and
+visitor acknowledgements are sent from it. If rotating the password, use the
 Cloudflare dashboard or this local prompt:
 
 ```powershell

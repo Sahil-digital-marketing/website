@@ -31,7 +31,7 @@ export function HeroSection() {
       <div className="hero-copy" ref={copyRef}>
         <p className="hero-kicker"><span /> INDEPENDENT DIGITAL GROWTH STUDIO</p>
         <h1 id="hero-title">The signature of success.</h1>
-        <p className="hero-summary">We build websites and practical marketing plans that help businesses across India get seen, earn trust and bring in enquiries.</p>
+        <p className="hero-summary">SAHIL Digital Marketing builds websites and practical marketing plans that help businesses across India get seen, earn trust and bring in enquiries.</p>
         <div className="hero-actions">
           <EnquiryLink className="button button-primary">Start a Project <ArrowIcon /></EnquiryLink>
           <a className="text-link" href="#explore">See what we do <ArrowIcon direction="down" /></a>

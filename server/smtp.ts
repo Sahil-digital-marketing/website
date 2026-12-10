@@ -1,6 +1,6 @@
 import { connect } from 'cloudflare:sockets'
 
-type Mail = { to: string, subject: string, text: string, html: string }
+type Mail = { to: string, replyTo?: string, subject: string, text: string, html: string }
 type Config = { host: string, port: number, user: string, password: string, from: string }
 
 class SmtpConnection {
@@ -109,6 +109,7 @@ function body(config: Config, mail: Mail) {
   const lines = [
     `From: ${config.from}`,
     `To: <${mail.to}>`,
+    ...(mail.replyTo ? [`Reply-To: <${mail.replyTo}>`] : []),
     `Subject: ${subjectHeader(mail.subject)}`,
     `Date: ${new Date().toUTCString()}`,
     `Message-ID: <${crypto.randomUUID()}@sahil-digital-marketing.workers.dev>`,
@@ -133,6 +134,7 @@ function body(config: Config, mail: Mail) {
 
 export async function sendSmtp(config: Config, mail: Mail) {
   if (!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(mail.to)) throw new Error('Invalid mail recipient')
+  if (mail.replyTo && !/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(mail.replyTo)) throw new Error('Invalid reply address')
   if (!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(config.user) || /[\r\n]/.test(config.from)) throw new Error('Invalid SMTP sender')
   const socket = connect({ hostname: config.host, port: config.port }, {
     secureTransport: config.port === 465 ? 'on' : 'starttls',

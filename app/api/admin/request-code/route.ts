@@ -2,9 +2,9 @@ import { bindings } from '../../../../server/bindings'
 import { db, noStore, value } from '../../../../server/enquiries'
 import { clientAddress, digest, limited, sameOrigin } from '../../../../server/security'
 import { cookies } from 'next/headers'
+import { adminEmail } from '../../../../server/admin-email'
 
 export const runtime = 'edge'
-const adminEmail = 'akashshenvi93@gmail.com'
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return noStore({ error: 'Invalid request origin.' }, 403)
