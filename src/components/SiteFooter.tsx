@@ -12,7 +12,6 @@ export function SiteFooter() {
     <footer className="site-footer photo-field">
       <div className="footer-brand-row">
         <a className="footer-brand" href="/" aria-label="SAHIL Digital Marketing home"><img src="/brand/sahil-logo-sm.webp" width="481" height="268" alt="" /></a>
-        <p className="footer-name" aria-hidden="true">SAHIL</p>
       </div>
       <div className="footer-inner">
         <div className="footer-places">

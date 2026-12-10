@@ -7,11 +7,12 @@ const secrets = await fs.readFile('.dev.vars', 'utf8')
 const jwtSecret = secrets.match(/^ADMIN_JWT_SECRET=(.+)$/m)?.[1]?.trim()
 assert.ok(jwtSecret, 'Set ADMIN_JWT_SECRET in .dev.vars before running this local check')
 const key = new TextEncoder().encode(jwtSecret)
+const adminEmail = 'info@sahildigitalmarketing.com'
 
 async function token(expiresAt) {
-  return new SignJWT({ email: 'akashshenvi93@gmail.com' })
+  return new SignJWT({ email: adminEmail })
     .setProtectedHeader({ alg: 'HS256' })
-    .setSubject('akashshenvi93@gmail.com')
+    .setSubject(adminEmail)
     .setIssuedAt()
     .setExpirationTime(expiresAt)
     .sign(key)

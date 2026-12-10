@@ -8,7 +8,7 @@ import { siteUrl } from '../src/lib/seo'
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'SAHIL Digital Marketing',
-  description: 'The signature of success.',
+  description: 'SAHIL Digital Marketing creates business websites and digital growth plans for brands across India.',
   openGraph: { siteName: 'SAHIL Digital Marketing', type: 'website', images: ['/brand/og-image.jpg'] },
   twitter: { card: 'summary_large_image', images: ['/brand/og-image.jpg'] },
   icons: { icon: '/brand/sahil-mark.webp' },

@@ -2,9 +2,9 @@ import { SignJWT, jwtVerify } from 'jose'
 import { cookies } from 'next/headers'
 import { bindings } from './bindings'
 import { db } from './enquiries'
+import { adminEmail } from './admin-email'
 
 const cookieName = 'sahil_admin'
-const adminEmail = 'akashshenvi93@gmail.com'
 
 function secret() {
   const value = bindings().ADMIN_JWT_SECRET

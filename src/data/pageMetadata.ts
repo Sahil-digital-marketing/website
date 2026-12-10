@@ -2,8 +2,8 @@ import { createPageMetadata } from '../lib/seo'
 
 const pageCopy: Record<string, { title: string, description: string }> = {
   '/': {
-    title: 'Websites and Digital Marketing | SAHIL Digital Marketing',
-    description: 'We build websites and practical marketing plans that help businesses across India get seen, earn trust and bring in enquiries.',
+    title: 'SAHIL Digital Marketing | Websites & Digital Growth in India',
+    description: 'SAHIL Digital Marketing builds business websites and practical digital marketing plans to help brands across India get seen, earn trust and bring in enquiries.',
   },
   '/about': {
     title: 'About Us | SAHIL Digital Marketing',
