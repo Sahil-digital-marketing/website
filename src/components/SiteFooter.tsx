@@ -1,10 +1,11 @@
 import { contactLinks, navigationLinks, services } from '../data/landing'
 import { homeSectionHref } from '../lib/navigation'
+import { WhatsAppIcon } from './WhatsAppIcon'
 
 function ContactIcon({ kind }: { kind: 'email' | 'whatsapp' | 'instagram' }) {
   if (kind === 'email') return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
   if (kind === 'instagram') return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.4" cy="6.7" r=".8" fill="currentColor" stroke="none" /></svg>
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.4 11.8a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.5-4.6a8.4 8.4 0 1 1 15.9-4.1Z" /><path d="M8.4 8.3c-.4.3-.7.9-.7 1.5 0 2 3 5 5 5 .7 0 1.3-.3 1.6-.7l-1.5-1.1-.9.7a7.6 7.6 0 0 1-2.7-2.7l.7-.9-1.5-1.3Z" /></svg>
+  return <WhatsAppIcon />
 }
 
 export function SiteFooter() {

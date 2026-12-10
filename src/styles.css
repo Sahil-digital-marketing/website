@@ -117,17 +117,23 @@ h1, h2, h3 { font-family: var(--font-sora); font-weight: 600; letter-spacing: -0
 .arrow-icon { flex: none; width: 18px; height: 18px; }
 .arrow-icon--right { transform: rotate(45deg); }
 .arrow-icon--down { transform: rotate(135deg); }
+.whatsapp-floating-link { position: fixed; z-index: 55; right: calc(24px + env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; transition: transform 200ms var(--ease-out); }
+.whatsapp-floating-label { display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface); box-shadow: 0 6px 24px rgba(0, 5, 33, .18); font-size: .875rem; font-weight: 700; white-space: nowrap; }
+.whatsapp-floating-icon { display: grid; place-items: center; width: 60px; height: 60px; border: 2px solid #fff; border-radius: 50%; color: #fff; background: #25d366; box-shadow: 0 8px 28px rgba(0, 5, 33, .28); transition: background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+.whatsapp-floating-link svg { width: 34px; height: 34px; }
+.whatsapp-floating-link:hover { transform: translateY(-3px); }
+.whatsapp-floating-link:hover .whatsapp-floating-icon { background: #1db954; box-shadow: 0 12px 32px rgba(0, 5, 33, .32); }
+.whatsapp-floating-link:active { transform: scale(.96); }
+@media (max-width: 600px) { .whatsapp-floating-link { right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); } .whatsapp-floating-icon { width: 56px; height: 56px; } .whatsapp-floating-link svg { width: 32px; height: 32px; } }
 
 /* Header: a plain bar. Logo, a few links, one action. */
 .site-header { position: fixed; z-index: 50; inset: 0 0 auto; height: var(--header-height); background: var(--header); }
 .header-inner { display: flex; align-items: center; gap: 32px; height: 100%; padding: 0 var(--margin); }
 .brand { display: inline-flex; align-items: center; min-height: 44px; }
 .brand-logo { width: 79px; height: 44px; }
-.brand-logo--light { display: block; }
+.brand-logo--light { display: block; filter: brightness(.65) contrast(1.4); }
 .brand-logo--dark, html.dark .brand-logo--light { display: none; }
 html.dark .brand-logo--dark { display: block; }
-.site-header .brand { border-radius: 10px; }
-html:not(.dark) .site-header .brand { padding: 2px 6px; background: #fff; }
 .main-nav { display: flex; gap: 28px; margin-left: auto; font-size: 0.9375rem; font-weight: 500; }
 .main-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); transition: color 200ms var(--ease-out); }
 .main-nav a:hover { color: var(--ink); }
