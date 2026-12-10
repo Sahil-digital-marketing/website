@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import '../src/styles.css'
 import '../src/reference-theme.css'
 import { EnquiryProvider } from '../src/components/EnquiryContext'
+import { WhatsAppFloatingLink } from '../src/components/WhatsAppFloatingLink'
 import { siteUrl } from '../src/lib/seo'
 
 export const metadata: Metadata = {
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: "try{let t=localStorage.getItem('sahil-theme');document.documentElement.classList.toggle('dark',t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))}catch{}" }} /></head><body><EnquiryProvider>{children}</EnquiryProvider></body></html>
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: "try{let t=localStorage.getItem('sahil-theme');document.documentElement.classList.toggle('dark',t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))}catch{}" }} /></head><body><EnquiryProvider>{children}<WhatsAppFloatingLink /></EnquiryProvider></body></html>
 }
