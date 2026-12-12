@@ -13,7 +13,7 @@ npm run dev
 
 For a production preview, run `npm run build` and then `npm run preview`. Local Worker secrets belong in ignored `.dev.vars`. Apply `server/schema.sql` to the local D1 database before testing form delivery or authenticated admin actions.
 
-Production builds enable enquiry and admin-code mail by default. `MAIL_ENABLED=false` pauses both paths; local development defaults to disabled. Delivery requires the `sahil-mail` queue consumer, its SMTP secrets, the D1 database and Turnstile bindings. Set `MAIL_ENABLED` explicitly for a one-off build only when changing this behavior intentionally.
+Production builds enable enquiry and admin-code mail by default. `MAIL_ENABLED=false` pauses both paths; local development defaults to disabled. Delivery requires the `sahil-mail` queue consumer, its Hostinger Mail API token, the D1 database and Turnstile bindings. Set `MAIL_ENABLED` explicitly for a one-off build only when changing this behavior intentionally.
 
 ## Site structure
 

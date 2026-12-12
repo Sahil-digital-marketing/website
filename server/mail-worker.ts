@@ -1,8 +1,8 @@
 import { deliver } from './mail'
-import type { Bindings, MailMessage } from './bindings'
+import type { MailMessage } from './bindings'
 
 export default {
-  async queue(batch: MessageBatch<MailMessage>, env: Bindings) {
+  async queue(batch: MessageBatch<MailMessage>, env: Env) {
     for (const message of batch.messages) {
       try {
         await deliver(message.body, env)
@@ -20,4 +20,4 @@ export default {
       }
     }
   },
-} satisfies ExportedHandler<Bindings, MailMessage>
+} satisfies ExportedHandler<Env, MailMessage>

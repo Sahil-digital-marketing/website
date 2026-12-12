@@ -1,5 +1,5 @@
-import { sendSmtp } from './smtp'
-import type { Bindings, MailMessage } from './bindings'
+import { sendHostingerMail } from './hostinger-mail'
+import type { MailMessage } from './bindings'
 import type { Enquiry } from './enquiries'
 import { services } from '../src/data/landing'
 import { adminEmail } from './admin-email'
@@ -34,21 +34,19 @@ function template(message: MailMessage, enquiry?: Enquiry) {
   }
   const fields = details(enquiry)
   return {
-    to: adminEmail, replyTo: enquiry.email, subject: `New ${service} enquiry | ${enquiry.name}`,
-    text: `A new enquiry was received.\n\n${fields.map(([label, content]) => `${label}: ${content}`).join('\n')}`,
-    html: `<div style="font:16px/1.5 Arial,sans-serif;max-width:640px;margin:auto;color:#071B45"><p style="font-weight:bold;color:#0E4EB2">SAHIL DIGITAL MARKETING</p><h1 style="font-size:28px">New enquiry</h1><table style="border-collapse:collapse;width:100%">${fields.map(([label, content]) => `<tr><th style="text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #C7D6F4">${escapeHtml(label)}</th><td style="padding:9px;border-bottom:1px solid #C7D6F4;white-space:pre-wrap">${escapeHtml(content)}</td></tr>`).join('')}</table></div>`,
+    to: adminEmail, subject: `New ${service} enquiry | ${enquiry.name}`,
+    text: `A new enquiry was received. Reply to ${enquiry.email}.\n\n${fields.map(([label, content]) => `${label}: ${content}`).join('\n')}`,
+    html: `<div style="font:16px/1.5 Arial,sans-serif;max-width:640px;margin:auto;color:#071B45"><p style="font-weight:bold;color:#0E4EB2">SAHIL DIGITAL MARKETING</p><h1 style="font-size:28px">New enquiry</h1><p><a href="mailto:${encodeURIComponent(enquiry.email)}">Reply to ${escapeHtml(enquiry.email)}</a></p><table style="border-collapse:collapse;width:100%">${fields.map(([label, content]) => `<tr><th style="text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #C7D6F4">${escapeHtml(label)}</th><td style="padding:9px;border-bottom:1px solid #C7D6F4;white-space:pre-wrap">${escapeHtml(content)}</td></tr>`).join('')}</table></div>`,
   }
 }
 
-export async function deliver(message: MailMessage, env: Bindings) {
+export async function deliver(message: MailMessage, env: Env) {
   const kind = message.kind
   const enquiry = message.enquiryId ? await env.DB.prepare('SELECT * FROM enquiries WHERE id = ?').bind(message.enquiryId).first<Enquiry>() : null
   if (kind !== 'code' && !enquiry) return
   if (enquiry && kind !== 'code' && enquiry[`${kind}_email_state`] === 'delivered') return
-  const port = Number(env.SMTP_PORT || 465)
-  if (!env.SMTP_HOST || !env.SMTP_USER || !env.SMTP_PASSWORD || !env.SMTP_FROM || ![465, 587].includes(port)) throw new Error('SMTP is not configured')
   try {
-    await sendSmtp({ host: env.SMTP_HOST, port, user: env.SMTP_USER, password: env.SMTP_PASSWORD, from: env.SMTP_FROM }, template(message, enquiry || undefined))
+    await sendHostingerMail(env.HOSTINGER_MAILBOX_ID, env.HOSTINGER_MAIL_API_TOKEN, template(message, enquiry || undefined))
     if (enquiry && kind !== 'code') await env.DB.prepare(`UPDATE enquiries SET ${kind}_email_state = 'delivered', ${kind}_email_error = NULL WHERE id = ?`).bind(enquiry.id).run()
   } catch (error) {
     if (enquiry && kind !== 'code') await env.DB.prepare(`UPDATE enquiries SET ${kind}_email_state = 'failed', ${kind}_email_error = ? WHERE id = ?`).bind(error instanceof Error ? error.message.slice(0, 300) : 'Delivery failed', enquiry.id).run()
