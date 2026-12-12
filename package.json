@@ -14,6 +14,7 @@
     "check:process": "node tools/check-homepage.mjs --process",
     "check:security": "node tools/check-security.mjs",
     "check:routes": "node tools/check-routes.mjs",
+    "check:mail": "node --experimental-strip-types tools/check-mail.mjs",
     "deploy": "npm run build && vinext-cloudflare deploy",
     "deploy:mail": "wrangler deploy --cwd server",
     "dev:vinext": "vite dev --port 3001",

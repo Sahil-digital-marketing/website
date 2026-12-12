@@ -17,7 +17,7 @@ Add these repository secrets in GitHub **Settings → Secrets and variables → 
   ID that owns the existing site and mail Workers.
 
 The Turnstile site key is public and is set in the workflow. The deployed
-`TURNSTILE_SECRET`, `ADMIN_JWT_SECRET`, and mail Worker SMTP secrets stay in
+`TURNSTILE_SECRET`, `ADMIN_JWT_SECRET`, and the mail Worker API token stay in
 Cloudflare; do not add them to GitHub. The first workflow run requires the two
 GitHub secrets. Once the workflow file is merged into `main`, check its Actions
 run and the deployed `workers.dev` site before relying on automatic deployment.
@@ -57,19 +57,20 @@ The Turnstile widget for the `workers.dev` hostname has public site key
 `0x4AAAAAAGUM7hLPvXFHyqcM`. It is configured in `cloudflare.config.ts`,
 and its secret is stored on the site Worker as `TURNSTILE_SECRET`. The site
 Worker also has a random `ADMIN_JWT_SECRET`. Do not commit either secret or
-paste the SMTP password into chat.
+paste the Hostinger Mail API token into chat.
 
 ## 2. Mail Worker
 
-The `sahil-mail` Worker uses Hostinger SMTP at `smtp.hostinger.com:465` with sender
-`info@sahildigitalmarketing.com`. Its `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
-`SMTP_FROM`, and `SMTP_PASSWORD` values are stored as Cloudflare secrets.
-The same mailbox receives enquiry notifications and admin sign-in codes, and
-visitor acknowledgements are sent from it. If rotating the password, use the
-Cloudflare dashboard or this local prompt:
+The `sahil-mail` Worker sends through the Hostinger Mail HTTPS API from
+`info@sahildigitalmarketing.com`. Its mailbox resource ID is in
+`server/wrangler.jsonc`; its `HOSTINGER_MAIL_API_TOKEN` must be a Cloudflare
+Worker secret. In Hostinger hPanel, create an Agentic mail API token with
+**Selected mailboxes** limited to `info@sahildigitalmarketing.com`. Hostinger
+shows the token only once. Set it through the Cloudflare dashboard or this
+local prompt, without saving it in the repository:
 
 ```powershell
-npx wrangler secret put SMTP_PASSWORD --name sahil-mail --config server/wrangler.jsonc
+npx wrangler secret put HOSTINGER_MAIL_API_TOKEN --name sahil-mail --config server/wrangler.jsonc
 ```
 
 Deploy the consumer if its code has changed:
@@ -99,7 +100,7 @@ npm run deploy:vinext
 `sahil-digital-marketing` Worker. If rotating either value, set it through
 Cloudflare's secret settings or `npx wrangler secret put <NAME> --name
 sahil-digital-marketing`.
-Leave `MAIL_ENABLED` false until `SMTP_PASSWORD` is set. The local `.dev.vars`
+Leave `MAIL_ENABLED` false until `HOSTINGER_MAIL_API_TOKEN` is set. The local `.dev.vars`
 file is ignored; it is only for local testing. Apply
 `server/schema.sql` to a local D1 instance before testing database routes.
 
