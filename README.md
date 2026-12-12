@@ -15,6 +15,8 @@ For a production preview, run `npm run build` and then `npm run preview`. Local 
 
 Production builds enable enquiry and admin-code mail by default. `MAIL_ENABLED=false` pauses both paths; local development defaults to disabled. Delivery requires the `sahil-mail` queue consumer, its Hostinger Mail API token, the D1 database and Turnstile bindings. Set `MAIL_ENABLED` explicitly for a one-off build only when changing this behavior intentionally.
 
+Admin sign-in supports email codes and optional authenticator app codes. First sign in with the authorized email, open **Security**, and enter the setup key into any time-based authenticator app. Confirm with a code from the app. The setup requires the `admin_authenticator` table in `server/schema.sql`; apply the schema to D1 before using it. The authenticator secret is encrypted with a key derived from `ADMIN_JWT_SECRET`, so keep that Worker secret stable. If it must be rotated, disable the authenticator first and enroll it again after rotation. Authenticator codes do not use the mail service; email sign-in remains a backup.
+
 ## Site structure
 
 - `app/` owns the eight page routes, metadata, and API route handlers.

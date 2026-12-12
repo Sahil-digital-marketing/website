@@ -26,6 +26,13 @@ CREATE TABLE IF NOT EXISTS admin_codes (
   attempts INTEGER NOT NULL DEFAULT 0,
   consumed_at INTEGER
 );
+CREATE TABLE IF NOT EXISTS admin_authenticator (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  secret_cipher TEXT,
+  pending_cipher TEXT,
+  pending_expires_at INTEGER,
+  last_step INTEGER NOT NULL DEFAULT -1
+);
 CREATE TABLE IF NOT EXISTS rate_limits (
   key TEXT PRIMARY KEY,
   window_start INTEGER NOT NULL,
